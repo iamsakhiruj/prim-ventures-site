@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prim Ventures Sdn Bhd — Cabling &amp; Building Contractor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#ffffff;
+    --paper:#f6f6f3;
+    --paper-2:#eeeee9;
+    --ink:#14181d;
+    --ink-soft:#5a626b;
+    --ink-faint:#9aa1a8;
+    --line:#e2e2dd;
+    --blue:#1b4da0;
+    --blue-deep:#123870;
+    --green:#187a4d;
+    --red:#c22a3e;
+    --radius:2px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:2px;
+    background:var(--red);
+    display:inline-block;
+  }
+  /* three-strand wire divider — the signature motif */
+  .strand{
+    display:flex;
+    gap:6px;
+    align-items:center;
+    height:6px;
+  }
+  .strand span{
+    display:block;height:2.5px;border-radius:2px;
+  }
+  .strand .s1{background:var(--red);flex:1;}
+  .strand .s2{background:var(--blue);flex:1.4;}
+  .strand .s3{background:var(--green);flex:1;}
+
+  /* ---------------- NAV ---------------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:var(--maxw);margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:12px;cursor:pointer;}
+  .brand-text{line-height:1.05;}
+  .brand-text .b1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16.5px;letter-spacing:.01em;}
+  .brand-text .b2{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;}
+  .navlinks{display:flex;align-items:center;gap:2px;}
+  .navlinks button{
+    font-family:'Inter',sans-serif;
+    font-size:14px;font-weight:500;
+    background:none;border:none;cursor:pointer;
+    color:var(--ink-soft);
+    padding:9px 14px;border-radius:var(--radius);
+    position:relative;
+  }
+  .navlinks button.active{color:var(--ink);font-weight:600;}
+  .navlinks button.active::after{
+    content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;
+    background:var(--blue);
+  }
+  .navlinks button:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13.5px;
+    background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--radius);
+    border:none;cursor:pointer;
+  }
+  .nav-cta:hover{background:var(--blue-deep);}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+
+  /* ---------------- GENERIC SECTIONS ---------------- */
+  section{padding:88px 0;}
+  section.tight{padding:64px 0;}
+  .alt{background:var(--paper);}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:34px;font-weight:700;margin-top:14px;line-height:1.15;}
+  .section-head p{font-size:16px;color:var(--ink-soft);margin-top:14px;line-height:1.6;}
+
+  footer{
+    background:var(--ink);color:#fff;padding:56px 0 28px;
+  }
+  footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;}
+  footer h4{color:#fff;font-size:14px;letter-spacing:.04em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-bottom:16px;color:#9aa5b0;}
+  footer p, footer a{color:#c9cfd6;font-size:14.5px;line-height:1.8;}
+  footer a:hover{color:#fff;}
+  .foot-bottom{
+    max-width:var(--maxw);margin:40px auto 0;padding:20px 32px 0;border-top:1px solid #2a323b;
+    display:flex;justify-content:space-between;color:#7c8590;font-size:12.5px;font-family:'IBM Plex Mono',monospace;
+  }
+
+  /* ---------------- PAGES CONTAINER ---------------- */
+  .page{display:none;}
+  .page.active{display:block;animation:fadein .4s ease;}
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  /* ---------------- HOME HERO ---------------- */
+  .hero{padding:76px 0 60px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .hero h1{font-size:52px;line-height:1.05;font-weight:700;margin-top:18px;}
+  .hero h1 em{font-style:normal;color:var(--blue);}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);line-height:1.65;margin-top:22px;max-width:480px;}
+  .hero-ctas{display:flex;gap:12px;margin-top:32px;}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14.5px;
+    padding:13px 22px;border-radius:var(--radius);cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{background:var(--blue-deep);}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  .cable-art{position:relative;}
+  .cable-badge{
+    position:absolute;bottom:-18px;left:-18px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 18px;box-shadow:0 12px 30px rgba(20,24,29,.08);
+  }
+  .cable-badge .num{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:20px;color:var(--green);}
+  .cable-badge .lbl{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+
+  /* stat strip */
+  .stats{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:34px 0;
+  }
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{padding:0 24px;border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none;padding-left:0;}
+  .stat .n{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:28px;}
+  .stat .l{font-size:12.5px;color:var(--ink-soft);margin-top:6px;letter-spacing:.02em;}
+
+  /* capability cards */
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px 24px;border-top:3px solid var(--blue);
+  }
+  .card:nth-child(2){border-top-color:var(--red);}
+  .card:nth-child(3){border-top-color:var(--green);}
+  .card h3{font-size:18px;font-weight:600;}
+  .card p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin-top:10px;}
+  .card .tag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);}
+
+  /* cert chips */
+  .chiprow{display:flex;flex-wrap:wrap;gap:10px;}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:20px;
+    padding:9px 16px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;}
+  .dot.b{background:var(--blue);} .dot.g{background:var(--green);} .dot.r{background:var(--red);}
+
+  /* clients */
+  .clientband{padding:36px 0;border-top:1px solid var(--line);}
+  .clientlist{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:space-between;}
+  .clientlist span{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--ink-faint);
+    white-space:nowrap;
+  }
+
+  /* ---------------- ABOUT ---------------- */
+  .about-hero{padding:64px 0 20px;}
+  .about-hero h1{font-size:40px;margin-top:16px;}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  .philosophy-list{display:flex;flex-direction:column;gap:0;}
+  .phi-item{display:flex;gap:18px;padding:22px 0;border-top:1px solid var(--line);}
+  .phi-item:last-child{border-bottom:1px solid var(--line);}
+  .phi-mark{
+    width:34px;height:34px;flex:none;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:#fff;
+  }
+  .phi-item p{font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 0;}
+  .phi-item h4{font-size:15px;font-weight:600;}
+
+  .mvcard{
+    background:var(--ink);color:#fff;border-radius:var(--radius);padding:30px 28px;margin-bottom:16px;
+  }
+  .mvcard .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
+  .mvcard.motto .k{color:var(--red);} .mvcard.mission .k{color:var(--blue-light,#5b8fdc);} .mvcard.vision .k{color:#59c98a;}
+  .mvcard p.v{font-size:16.5px;line-height:1.5;margin-top:12px;font-weight:500;}
+
+  .org{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px;}
+  .org-tier{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;}
+  .org-node{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 14px;text-align:center;font-size:12px;min-width:120px;
+  }
+  .org-node.top{border-top:3px solid var(--blue);}
+  .org-node b{display:block;font-size:12.5px;}
+  .org-node span{color:var(--ink-soft);font-size:10.5px;}
+  .org-connector{height:16px;width:1px;background:var(--line);margin:0 auto;}
+
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .cert-box{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;}
+  .cert-box .code{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-faint);letter-spacing:.06em;}
+  .cert-box h4{font-size:14.5px;margin-top:6px;}
+  .cert-box p{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+
+  /* ---------------- SERVICES ---------------- */
+  .svc-block{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start;padding:56px 0;border-top:1px solid var(--line);}
+  .svc-block:first-of-type{border-top:none;}
+  .svc-num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-faint);}
+  .svc-block h3{font-size:26px;margin-top:10px;}
+  .svc-block p.desc{color:var(--ink-soft);font-size:15px;line-height:1.65;margin-top:14px;}
+  .svc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;}
+  .svc-list li{
+    font-size:13.5px;padding:12px 14px;background:var(--paper);border-radius:var(--radius);
+    border-left:3px solid var(--blue);
+  }
+  .svc-block.alt2 .svc-list li{border-left-color:var(--green);}
+
+  .process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .proc-step{padding:0 18px;position:relative;}
+  .proc-step .pn{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--blue);font-size:13px;}
+  .proc-step h4{font-size:15px;margin-top:8px;}
+  .proc-step p{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5;}
+  .proc-step:not(:first-child)::before{
+    content:"";position:absolute;left:0;top:8px;width:1px;bottom:8px;background:var(--line);
+  }
+
+  .equip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .equip-item{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px;
+  }
+  .equip-item b{font-family:'IBM Plex Mono',monospace;color:var(--green);font-weight:600;}
+
+  /* ---------------- PROJECTS ---------------- */
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+  .fchip{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;
+    border:1px solid var(--line);background:#fff;padding:8px 16px;border-radius:20px;cursor:pointer;
+    color:var(--ink-soft);
+  }
+  .fchip.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  table.projects{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.projects th{
+    text-align:left;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-faint);border-bottom:1px solid var(--line);padding:10px 12px;font-weight:600;
+  }
+  table.projects td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft);}
+  table.projects td.client{color:var(--ink);font-weight:600;}
+  table.projects td.amt{font-family:'IBM Plex Mono',monospace;text-align:right;color:var(--ink);white-space:nowrap;}
+  table.projects td.yr{font-family:'IBM Plex Mono',monospace;color:var(--blue);font-weight:600;}
+  table.projects tr:hover td{background:var(--paper);}
+
+  .portfolio-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px;}
+  .pf-card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;}
+  .pf-top{height:6px;background:linear-gradient(90deg,var(--red),var(--blue),var(--green));}
+  .pf-card .inner{padding:20px;}
+  .pf-card .yr{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-faint);}
+  .pf-card h4{font-size:15px;margin-top:8px;line-height:1.4;}
+  .pf-card .amt2{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);margin-top:10px;font-weight:600;}
+
+  /* ---------------- CONTACT ---------------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;}
+  .cinfo-item{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line);}
+  .cinfo-item:last-child{border-bottom:1px solid var(--line);}
+  .cinfo-icon{
+    width:38px;height:38px;flex:none;border-radius:50%;background:var(--paper);
+    display:flex;align-items:center;justify-content:center;color:var(--blue);
+  }
+  .cinfo-item h4{font-size:14px;}
+  .cinfo-item p, .cinfo-item a{font-size:14px;color:var(--ink-soft);margin-top:4px;line-height:1.5;}
+
+  form.cform{display:flex;flex-direction:column;gap:16px;}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink-soft);display:block;margin-bottom:6px;}
+  .field input, .field textarea, .field select{
+    width:100%;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;
+    font-family:'Inter',sans-serif;font-size:14px;background:#fff;color:var(--ink);
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{outline:2px solid var(--blue);outline-offset:1px;}
+  .field textarea{resize:vertical;min-height:110px;}
+  .submitrow{display:flex;align-items:center;gap:14px;margin-top:4px;}
+  .form-note{font-size:12px;color:var(--ink-faint);}
+
+  .map-box{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);
+    padding:26px;margin-top:28px;
+  }
+
+  /* responsive */
+  @media (max-width:920px){
+    .hero-grid, .split, .contact-grid, .svc-block{grid-template-columns:1fr;}
+    .cards3, .cert-grid, .process, .equip-grid, .portfolio-cards{grid-template-columns:repeat(2,1fr);}
+    .stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:20px;}
+    footer .wrap{grid-template-columns:1fr;}
+    .frow{grid-template-columns:1fr;}
+    .process .proc-step::before{display:none;}
+    .hero h1{font-size:38px;}
+  }
+  @media (max-width:680px){
+    .navlinks{
+      position:fixed;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+      flex-direction:column;align-items:stretch;padding:8px 16px 16px;display:none;gap:0;
+    }
+    .navlinks.open{display:flex;}
+    .navlinks button{text-align:left;padding:12px 8px;}
+    .burger{display:block;}
+    .nav-cta{display:none;}
+    .cards3, .cert-grid, .process, .equip-grid, .portfolio-cards, .svc-list{grid-template-columns:1fr;}
+    .stats .wrap{grid-template-columns:1fr 1fr;}
+    .stat{border-left:none;padding-left:0;}
+    table.projects{display:block;overflow-x:auto;}
+    .cable-badge{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand" onclick="goTo('home')">
+      <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="13" stroke="#14181d" stroke-width="1.4"/>
+        <circle cx="15" cy="15" r="7.5" stroke="#1b4da0" stroke-width="1.4"/>
+        <circle cx="15" cy="15" r="2.6" fill="#c22a3e"/>
+        <circle cx="15" cy="15" r="2.6" fill="none" stroke="#187a4d" stroke-width="0"/>
+      </svg>
+      <div class="brand-text">
+        <div class="b1">PRIM VENTURES</div>
+        <div class="b2">Sdn Bhd · Co No. 611510-W</div>
+      </div>
+    </div>
+    <nav class="navlinks" id="navlinks">
+      <button data-page="home" class="active" onclick="goTo('home')">Home</button>
+      <button data-page="about" onclick="goTo('about')">About</button>
+      <button data-page="services" onclick="goTo('services')">Services</button>
+      <button data-page="projects" onclick="goTo('projects')">Projects</button>
+      <button data-page="contact" onclick="goTo('contact')">Contact</button>
+    </nav>
+    <button class="nav-cta" onclick="goTo('contact')">Get a Quote</button>
+    <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================================ HOME ============================================================ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">G7 CIDB Licensed Contractor · Est. 2003</div>
+        <h1>Power infrastructure and<br>building contracts, <em>done right.</em></h1>
+        <p class="lead">Prim Ventures Sdn Bhd delivers underground cabling, TNB substation works, and residential, commercial &amp; industrial construction across Malaysia — on time, on budget, to the highest standard of safety and quality.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-primary" onclick="goTo('services')">Explore Services</button>
+          <button class="btn btn-ghost" onclick="goTo('projects')">View Projects</button>
+        </div>
+        <div class="strand" style="max-width:220px;margin-top:36px;"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+      </div>
+      <div class="cable-art">
+        <svg viewBox="0 0 420 420" width="100%">
+          <circle cx="210" cy="210" r="180" fill="#f6f6f3" stroke="#e2e2dd" stroke-width="1"/>
+          <circle cx="210" cy="210" r="140" fill="none" stroke="#e2e2dd" stroke-width="1"/>
+          <circle cx="210" cy="210" r="100" fill="#ffffff" stroke="#1b4da0" stroke-width="1.4"/>
+          <g stroke-width="8" stroke-linecap="round" fill="none">
+            <path d="M210 155 A55 55 0 0 1 258 235" stroke="#c22a3e"/>
+            <path d="M258 235 A55 55 0 0 1 175 260" stroke="#1b4da0"/>
+            <path d="M175 260 A55 55 0 0 1 162 185" stroke="#187a4d"/>
+            <path d="M162 185 A55 55 0 0 1 210 155" stroke="#c9cfc9" stroke-opacity=".5"/>
+          </g>
+          <circle cx="210" cy="210" r="14" fill="#14181d"/>
+          <g font-family="IBM Plex Mono" font-size="10.5" fill="#5a626b">
+            <text x="210" y="60" text-anchor="middle">33kV / 11kV UNDERGROUND CABLING</text>
+            <text x="210" y="378" text-anchor="middle">TNB VENDOR · CIDB G7 · ISO 9001</text>
+          </g>
+        </svg>
+        <div class="cable-badge">
+          <div class="num">54+</div>
+          <div class="lbl">Projects completed<br>since 2019</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats tight">
+    <div class="wrap">
+      <div class="stat"><div class="n">22+</div><div class="l">Years in operation, since 2003</div></div>
+      <div class="stat"><div class="n">54+</div><div class="l">Completed projects on record</div></div>
+      <div class="stat"><div class="n">RM 40M+</div><div class="l">Contract value delivered</div></div>
+      <div class="stat"><div class="n">G7</div><div class="l">CIDB grade — no project ceiling</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we do</div>
+        <h2>Two disciplines, one crew.</h2>
+        <p>Cabling and construction are usually separate trades. We run both under one roof, so power infrastructure and the buildings it serves get delivered by a single accountable team.</p>
+      </div>
+      <div class="cards3">
+        <div class="card">
+          <div class="tag">01 — Cabling Works</div>
+          <h3>Underground &amp; TNB Cabling</h3>
+          <p>33kV and 11kV cable laying, relocation, HDD/HDPE works, and TNB compact sub-station installation for infrastructure and expressway clients.</p>
+        </div>
+        <div class="card">
+          <div class="tag">02 — Building Contracts</div>
+          <h3>Residential &amp; Commercial</h3>
+          <p>Terrace housing, Rumah Selangorku schemes, commercial blocks, industrial units and public infrastructure, built to CIDB G7 standard.</p>
+        </div>
+        <div class="card">
+          <div class="tag">03 — Site &amp; Safety</div>
+          <h3>Equipment &amp; Compliance</h3>
+          <p>ISO 9001-certified site management, calibrated testing equipment, and a full in-house machinery fleet for civil and electrical works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt tight">
+    <div class="wrap">
+      <div class="eyebrow" style="margin-bottom:20px;">Registrations &amp; Certifications</div>
+      <div class="chiprow">
+        <div class="chip"><span class="dot b"></span>CIDB G7 Contractor</div>
+        <div class="chip"><span class="dot g"></span>Ministry of Finance (MOF)</div>
+        <div class="chip"><span class="dot r"></span>Pusat Khidmat Kontraktor (PKK)</div>
+        <div class="chip"><span class="dot b"></span>TNB Registered Vendor</div>
+        <div class="chip"><span class="dot g"></span>Bumiputera Status</div>
+        <div class="chip"><span class="dot r"></span>ISO 9001 Certified</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clientband">
+    <div class="wrap">
+      <div class="eyebrow" style="margin-bottom:20px;">Trusted by</div>
+      <div class="clientlist">
+        <span>Tenaga Nasional Berhad</span>
+        <span>Ekovest Construction</span>
+        <span>DBKL</span>
+        <span>Malaysia Airports</span>
+        <span>Perbadanan Putrajaya</span>
+        <span>Sunsuria City</span>
+        <span>SEDA</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================ ABOUT ============================================================ -->
+<div class="page" id="page-about">
+
+  <section class="about-hero">
+    <div class="wrap">
+      <div class="eyebrow">About Prim Ventures</div>
+      <h1>Built on the grid,<br>growing with the city.</h1>
+      <p class="lead" style="margin-top:18px;max-width:640px;">Established in April 2003, Prim Ventures Sdn Bhd is a licensed G7 contractor registered with CIDB, the Ministry of Finance and Pusat Khidmat Kontraktor. As a Bumiputera company and registered TNB vendor, we've built a reputation across the energy, residential, commercial and industrial sectors.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap split">
+      <div>
+        <h2 style="font-size:24px;">Company background</h2>
+        <p style="color:var(--ink-soft);font-size:15px;line-height:1.7;margin-top:14px;">
+          Our extensive portfolio includes residential, commercial and industrial projects that showcase our expertise across both cabling and building contracts. A team of experienced professionals is dedicated to delivering projects on time and within budget, while holding to the highest standards of safety and quality — driven by our core values of quality, sustainability and customer focus.
+        </p>
+      </div>
+      <div>
+        <div class="mvcard motto">
+          <div class="k">Our Motto</div>
+          <p class="v">Quality services and supplies.</p>
+        </div>
+        <div class="mvcard mission">
+          <div class="k">Our Mission</div>
+          <p class="v">To provide top-tier cabling and building services, ensuring durable infrastructure that improves connectivity and quality of life for our clients.</p>
+        </div>
+        <div class="mvcard vision">
+          <div class="k">Our Vision</div>
+          <p class="v">To lead the industry in cabling solutions and building contracts, delivering quality and reliability while fostering long-term partnerships built on trust.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How we operate</div>
+        <h2>Company philosophy</h2>
+      </div>
+      <div class="philosophy-list">
+        <div class="phi-item">
+          <div class="phi-mark" style="background:var(--blue);">01</div>
+          <div>
+            <h4>Responsible growth</h4>
+            <p>We believe a business should not only pursue profitability but act as a responsible agent of progress — upholding its obligations to society and its employees.</p>
+          </div>
+        </div>
+        <div class="phi-item">
+          <div class="phi-mark" style="background:var(--red);">02</div>
+          <div>
+            <h4>Consistent quality</h4>
+            <p>High quality work across every project, regardless of size or complexity.</p>
+          </div>
+        </div>
+        <div class="phi-item">
+          <div class="phi-mark" style="background:var(--green);">03</div>
+          <div>
+            <h4>Reliable delivery</h4>
+            <p>Every project completed effectively and efficiently — meeting timeframes, budgets and client expectations for consistent satisfaction and repeat business.</p>
+          </div>
+        </div>
+        <div class="phi-item">
+          <div class="phi-mark" style="background:var(--blue);">04</div>
+          <div>
+            <h4>A harmonious team</h4>
+            <p>A professional working environment where teamwork, commitment and loyalty are cultivated into our corporate culture and ethical values.</p>
+          </div>
+        </div>
+        <div class="phi-item">
+          <div class="phi-mark" style="background:var(--red);">05</div>
+          <div>
+            <h4>Robust quality systems</h4>
+            <p>A Quality Management System tailored to our organizational climate and environmental context, upheld under ISO 9001.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Leadership &amp; structure</div>
+        <h2>Organizational chart</h2>
+        <p>A lean leadership team overseeing dedicated project management, site supervision and engineering functions.</p>
+      </div>
+      <div class="org">
+        <div class="org-tier">
+          <div class="org-node top"><b>Dato' Mohd Zamri</b><span>Director</span></div>
+          <div class="org-node top"><b>Zawani Binti Abdullah</b><span>Director</span></div>
+          <div class="org-node top"><b>Ahmad Faris Bin Abd Shukor</b><span>Director</span></div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-tier">
+          <div class="org-node"><b>Datin Sharila Bt Mat Hassan</b><span>Chief Business Officer</span></div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-tier">
+          <div class="org-node"><b>Account Manager</b><span>Finance &amp; admin</span></div>
+          <div class="org-node"><b>Project Manager</b><span>Delivery oversight</span></div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-tier">
+          <div class="org-node"><b>Site Supervisors</b><span>Field operations</span></div>
+          <div class="org-node"><b>Chargemen</b><span>Electrical works</span></div>
+          <div class="org-node"><b>Site Surveyor</b><span>Site setting-out</span></div>
+          <div class="org-node"><b>Site Safety</b><span>HSE compliance</span></div>
+          <div class="org-node"><b>Assistant PM</b><span>Coordination</span></div>
+        </div>
+        <div class="org-connector"></div>
+        <div class="org-tier">
+          <div class="org-node"><b>General Workers</b><span>Field crew</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt tight">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:32px;">
+        <div class="eyebrow">Compliance</div>
+        <h2 style="font-size:26px;">Registrations on file</h2>
+      </div>
+      <div class="cert-grid">
+        <div class="cert-box"><div class="code">CIDB</div><h4>Contractor Registration</h4><p>Perakuan Pendaftaran Kontraktor CIDB — Grade G7, unrestricted tender ceiling.</p></div>
+        <div class="cert-box"><div class="code">MOF</div><h4>Ministry of Finance</h4><p>Sijil Akuan Pendaftaran Syarikat MOF, including Bumiputera status certificate.</p></div>
+        <div class="cert-box"><div class="code">PKK</div><h4>Pusat Khidmat Kontraktor</h4><p>Bumiputera contractor status recognised for government procurement.</p></div>
+        <div class="cert-box"><div class="code">TNB</div><h4>Vendor &amp; Work Contractor</h4><p>Sijil Kontraktor Kerja TNB and Pembekal &amp; Kontraktor Perkhidmatan TNB.</p></div>
+        <div class="cert-box"><div class="code">ST</div><h4>Suruhanjaya Tenaga</h4><p>Energy Commission registration for electrical installation works.</p></div>
+        <div class="cert-box"><div class="code">ISO</div><h4>ISO 9001</h4><p>Certified Quality Management System across all project operations.</p></div>
+        <div class="cert-box"><div class="code">DBKL</div><h4>City Hall Kuala Lumpur</h4><p>Sijil Kontraktor Kerja DBKL for works within KL city limits.</p></div>
+        <div class="cert-box"><div class="code">MAHB</div><h4>Malaysia Airports</h4><p>Approved contractor for works at Malaysia Airports facilities.</p></div>
+        <div class="cert-box"><div class="code">SEDA</div><h4>Sustainable Energy</h4><p>Sijil Kontraktor Kerja SEDA for renewable energy-related works.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================ SERVICES ============================================================ -->
+<div class="page" id="page-services">
+
+  <section class="about-hero" style="padding-bottom:0;">
+    <div class="wrap">
+      <div class="eyebrow">What we deliver</div>
+      <h1>Services</h1>
+      <p class="lead" style="margin-top:18px;max-width:600px;">From live 33kV mainline relocation to full residential blocks, our scope spans the cable in the ground and the building it powers.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap">
+
+      <div class="svc-block">
+        <div>
+          <div class="svc-num mono">SERVICE — 01</div>
+          <h3>Cabling Works</h3>
+          <p class="desc">High-voltage underground cabling for utility and infrastructure clients, including new installation, relocation of live mainlines, and TNB sub-station works.</p>
+        </div>
+        <ul class="svc-list">
+          <li>33kV &amp; 11kV underground cable laying</li>
+          <li>Live TNB mainline relocation</li>
+          <li>HDD &amp; HDPE duct works</li>
+          <li>TNB compact sub-station installation</li>
+          <li>Cable jointing &amp; termination</li>
+          <li>External incoming pipe works, testing &amp; commissioning</li>
+        </ul>
+      </div>
+
+      <div class="svc-block alt2">
+        <div>
+          <div class="svc-num mono">SERVICE — 02</div>
+          <h3>Building Contracts</h3>
+          <p class="desc">General construction across residential, commercial and public infrastructure — from Rumah Selangorku housing schemes to multi-storey commercial blocks.</p>
+        </div>
+        <ul class="svc-list">
+          <li>Terrace &amp; double-storey housing</li>
+          <li>Commercial &amp; office blocks</li>
+          <li>Industrial &amp; factory units</li>
+          <li>Public infrastructure &amp; roadworks</li>
+          <li>Flood remediation &amp; site drainage</li>
+          <li>Pump stations &amp; main switching stations</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Delivery process</div>
+        <h2 style="font-size:26px;">How a project runs</h2>
+      </div>
+      <div class="process">
+        <div class="proc-step">
+          <div class="pn">01</div>
+          <h4>Survey &amp; tender</h4>
+          <p>Site survey, scope confirmation and costing against client specification.</p>
+        </div>
+        <div class="proc-step">
+          <div class="pn">02</div>
+          <h4>Mobilisation</h4>
+          <p>Equipment, crew and safety planning assigned per site supervisor and chargeman.</p>
+        </div>
+        <div class="proc-step">
+          <div class="pn">03</div>
+          <h4>Execution</h4>
+          <p>Works carried out under ISO 9001 quality control, tracked to budget and timeframe.</p>
+        </div>
+        <div class="proc-step">
+          <div class="pn">04</div>
+          <h4>Handover</h4>
+          <p>Testing, commissioning and documentation delivered for client sign-off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">In-house fleet</div>
+        <h2 style="font-size:26px;">Equipment &amp; machinery</h2>
+        <p>A calibrated, maintained fleet kept on hand for both cabling and civil works — reducing reliance on third-party rental.</p>
+      </div>
+      <div class="equip-grid">
+        <div class="equip-item"><span>Cable Roller</span><b>×8</b></div>
+        <div class="equip-item"><span>Cable Winch</span><b>×1</b></div>
+        <div class="equip-item"><span>Cable Tracer</span><b>×1</b></div>
+        <div class="equip-item"><span>Hacking Machine</span><b>×1</b></div>
+        <div class="equip-item"><span>Rammer Machine</span><b>×1</b></div>
+        <div class="equip-item"><span>Compactor Roller</span><b>×1</b></div>
+        <div class="equip-item"><span>Drum Stand Cable</span><b>×2</b></div>
+        <div class="equip-item"><span>Diamond Cutter</span><b>×1</b></div>
+        <div class="equip-item"><span>Water Pump</span><b>×1</b></div>
+        <div class="equip-item"><span>Genset</span><b>×1</b></div>
+        <div class="equip-item"><span>Grinder</span><b>×1</b></div>
+        <div class="equip-item"><span>Jack Hammer</span><b>×1</b></div>
+        <div class="equip-item"><span>IR Tester</span><b>×1</b></div>
+        <div class="equip-item"><span>Cable Cutter</span><b>×1</b></div>
+        <div class="equip-item"><span>Blow Torch</span><b>×1</b></div>
+        <div class="equip-item"><span>Tong Gas</span><b>×1</b></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================ PROJECTS ============================================================ -->
+<div class="page" id="page-projects">
+
+  <section class="about-hero" style="padding-bottom:0;">
+    <div class="wrap">
+      <div class="eyebrow">Track record</div>
+      <h1>Projects</h1>
+      <p class="lead" style="margin-top:18px;max-width:600px;">A selection of completed contracts across cabling and construction, 2019 to present.</p>
+    </div>
+  </section>
+
+  <section class="stats tight">
+    <div class="wrap">
+      <div class="stat"><div class="n">54+</div><div class="l">Completed contracts on record</div></div>
+      <div class="stat"><div class="n">RM 40M+</div><div class="l">Total contract value</div></div>
+      <div class="stat"><div class="n">2019–25</div><div class="l">Active delivery window</div></div>
+      <div class="stat"><div class="n">30+</div><div class="l">Letters of award received</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px;">
+        <div class="eyebrow">Showcase</div>
+        <h2 style="font-size:26px;">Featured contracts</h2>
+      </div>
+      <div class="portfolio-cards">
+        <div class="pf-card">
+          <div class="pf-top"></div>
+          <div class="inner">
+            <div class="yr">2023 · IT USAHA ENGINEERING</div>
+            <h4>33kV TNB Power Supply Infrastructure — Project Kappa Retention</h4>
+            <div class="amt2">RM 3,429,900</div>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-top"></div>
+          <div class="inner">
+            <div class="yr">2021 · TENAGA NASIONAL BERHAD</div>
+            <h4>Contract TNB 2105/2021 — power infrastructure works</h4>
+            <div class="amt2">RM 2,761,850</div>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-top"></div>
+          <div class="inner">
+            <div class="yr">2020 · EKOVEST CONSTRUCTION</div>
+            <h4>Relocation of existing 11kV TNB cable, Jalan Setiawangsa</h4>
+            <div class="amt2">RM 1,867,960</div>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-top"></div>
+          <div class="inner">
+            <div class="yr">2021 · BGN CONSTRUCTION</div>
+            <h4>HDPE &amp; open cut works at Cyberjaya</h4>
+            <div class="amt2">RM 1,875,760</div>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-top"></div>
+          <div class="inner">
+            <div class="yr">2019 · PEMBINAAN INFRASTRUKTUR OKH</div>
+            <h4>Persiaran Alam Damai infrastructure development</h4>
+            <div class="amt2">RM 1,677,346</div>
+          </div>
+        </div>
+        <div class="pf-card">
+          <div class="pf-top"></div>
+          <div class="inner">
+            <div class="yr">2025 · PERBADANAN PUTRAJAYA</div>
+            <h4>Development works, Pusat Simpanan Haiwan, Presint 20</h4>
+            <div class="amt2">RM 3,034,134</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:24px;">
+        <div class="eyebrow">Full record</div>
+        <h2 style="font-size:26px;">Completed projects</h2>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="fchip active" data-f="all">All years</button>
+        <button class="fchip" data-f="2019">2019</button>
+        <button class="fchip" data-f="2020">2020</button>
+        <button class="fchip" data-f="2021">2021</button>
+        <button class="fchip" data-f="2022">2022</button>
+        <button class="fchip" data-f="2023">2023</button>
+        <button class="fchip" data-f="2024">2024</button>
+        <button class="fchip" data-f="2025">2025</button>
+      </div>
+      <div style="overflow-x:auto;">
+      <table class="projects" id="projTable">
+        <thead>
+          <tr><th>Year</th><th>Client</th><th>Description</th><th style="text-align:right;">Amount (RM)</th></tr>
+        </thead>
+        <tbody id="projBody">
+          <!-- rows injected by JS -->
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="clientband">
+    <div class="wrap">
+      <div class="eyebrow" style="margin-bottom:20px;">Client base</div>
+      <div class="clientlist">
+        <span>Tenaga Nasional Berhad</span>
+        <span>Ekovest Construction</span>
+        <span>Pembinaan Infrastruktur OKH</span>
+        <span>Erat Utama</span>
+        <span>DBKL</span>
+        <span>Malaysia Airports</span>
+        <span>Sunsuria City</span>
+        <span>SEDA</span>
+        <span>Perbadanan Putrajaya</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================================ CONTACT ============================================================ -->
+<div class="page" id="page-contact">
+
+  <section class="about-hero" style="padding-bottom:0;">
+    <div class="wrap">
+      <div class="eyebrow">Get in touch</div>
+      <h1>Contact</h1>
+      <p class="lead" style="margin-top:18px;max-width:560px;">Have a cabling or construction project in mind? Send the brief through and our project management team will follow up.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div>
+            <h4>Office address</h4>
+            <p>C-32-1, Blok C, Jalan Medan Selayang 1,<br>Sri Gotong / Medan Selayang,<br>Batu Caves, 68100 Selangor, Malaysia.</p>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/></svg>
+          </div>
+          <div>
+            <h4>Phone &amp; fax</h4>
+            <p>Tel: 03-6184 1490<br>Fax: 03-6184 1491</p>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:primventures28@gmail.com">primventures28@gmail.com</a>
+          </div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </div>
+          <div>
+            <h4>Company registration</h4>
+            <p>Prim Ventures Sdn Bhd<br>Co. No. 611510-W · Est. April 2003</p>
+          </div>
+        </div>
+
+        <div class="map-box">
+          <div class="eyebrow" style="margin-bottom:10px;">Location</div>
+          <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;">Based in Batu Caves, Selangor — serving Klang Valley and nationwide contracts for TNB, government agencies and private developers.</p>
+        </div>
+      </div>
+
+      <div>
+        <form class="cform" onsubmit="handleSubmit(event)">
+          <div class="frow">
+            <div class="field">
+              <label for="fname">Full name</label>
+              <input type="text" id="fname" required placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="fcompany">Company</label>
+              <input type="text" id="fcompany" placeholder="Company name">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field">
+              <label for="femail">Email</label>
+              <input type="email" id="femail" required placeholder="you@company.com">
+            </div>
+            <div class="field">
+              <label for="fphone">Phone</label>
+              <input type="tel" id="fphone" placeholder="+60 ...">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fservice">Service of interest</label>
+            <select id="fservice">
+              <option>Cabling works</option>
+              <option>Building contracts</option>
+              <option>Both / general enquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fmsg">Project details</label>
+            <textarea id="fmsg" required placeholder="Tell us about the scope, location and timeline."></textarea>
+          </div>
+          <div class="submitrow">
+            <button type="submit" class="btn btn-primary">Send enquiry</button>
+            <span class="form-note">Opens your email client, addressed to primventures28@gmail.com</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand-text" style="margin-bottom:14px;">
+        <div class="b1" style="color:#fff;">PRIM VENTURES SDN BHD</div>
+        <div class="b2" style="color:#7c8590;">Co No. 611510-W</div>
+      </div>
+      <p>Licensed G7 cabling and building contractor based in Batu Caves, Selangor, serving TNB, government agencies and private developers since 2003.</p>
+      <div class="strand" style="max-width:160px;margin-top:16px;"><span class="s1"></span><span class="s2"></span><span class="s3"></span></div>
+    </div>
+    <div>
+      <h4>Navigate</h4>
+      <p><a onclick="goTo('about')" style="cursor:pointer;">About</a></p>
+      <p><a onclick="goTo('services')" style="cursor:pointer;">Services</a></p>
+      <p><a onclick="goTo('projects')" style="cursor:pointer;">Projects</a></p>
+      <p><a onclick="goTo('contact')" style="cursor:pointer;">Contact</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Batu Caves, Selangor, Malaysia</p>
+      <p>03-6184 1490</p>
+      <p><a href="mailto:primventures28@gmail.com">primventures28@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 PRIM VENTURES SDN BHD</span>
+    <span>CIDB G7 · MOF · PKK · TNB VENDOR · ISO 9001</span>
+  </div>
+</footer>
+
+<script>
+  function goTo(page){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+page).classList.add('active');
+    document.querySelectorAll('.navlinks button').forEach(b=>{
+      b.classList.toggle('active', b.dataset.page === page);
+    });
+    document.getElementById('navlinks').classList.remove('open');
+    window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
+  }
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('fname').value;
+    const company = document.getElementById('fcompany').value;
+    const email = document.getElementById('femail').value;
+    const phone = document.getElementById('fphone').value;
+    const service = document.getElementById('fservice').value;
+    const msg = document.getElementById('fmsg').value;
+    const body = `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nDetails:\n${msg}`;
+    window.location.href = `mailto:primventures28@gmail.com?subject=${encodeURIComponent('Website Enquiry — '+name)}&body=${encodeURIComponent(body)}`;
+  }
+
+  // ---- Projects data & table rendering ----
+  const projects = [
+    {y:2019, c:"Ekovest Construction", d:"33kV Jalan Genting Klang", a:487800},
+    {y:2019, c:"Ekovest Construction", d:"33kV SPE Duke Phase", a:463410},
+    {y:2019, c:"Ekovest Construction", d:"PPU TAR College, Jalan Genting Kelang", a:136800},
+    {y:2019, c:"Ekovest Construction", d:"11kV TNB Cable MLP173", a:137400},
+    {y:2019, c:"Pembinaan Infrastruktur OKH", d:"Persiaran Alam Damai infrastructure", a:1677345.68},
+    {y:2019, c:"Pembinaan Infrastruktur OKH", d:"Bandar Sunsuria, Mukim Dengkil", a:730000},
+    {y:2019, c:"Erat Utama", d:"Jalan Ipoh / Jalan Rawang 33kV", a:465312.60},
+    {y:2019, c:"Tenaga Nasional Berhad", d:"Contract TNB 2222/2019", a:1600000},
+    {y:2020, c:"Ekovest Construction", d:"33kV Jalan Genting Klang", a:928453.15},
+    {y:2020, c:"Tenaga Nasional Berhad", d:"KLB 2005", a:238409.09},
+    {y:2020, c:"Ekovest Construction", d:"PPU TARUC ML/P172", a:726000},
+    {y:2020, c:"Erat Utama", d:"Pasar Borong Selayang", a:274088},
+    {y:2020, c:"Ekovest Construction", d:"11kV Nam Fatt Building", a:130185},
+    {y:2020, c:"Pembinaan Infrastruktur OKH", d:"Bandar Sunsuria mixed development — Sunsuria City Sdn Bhd", a:1042832},
+    {y:2020, c:"Ekovest Construction", d:"Relocation of existing 11kV TNB cable, Jalan Setiawangsa (ML/PC-Ramp 5E/P1)", a:1867960},
+    {y:2020, c:"Pembinaan Infrastruktur OKH", d:"Phase 1A, Rumah Selangorku & terrace units, Bandar Batang Kali — SHL Development", a:1259961.60},
+    {y:2020, c:"Pembinaan Infrastruktur OKH", d:"Phase 1B, 26-unit factory development, Rasa Industrial Park — Ho Sin & Son Enterprise", a:534463.20},
+    {y:2020, c:"Pembinaan Infrastruktur OKH", d:"Local infrastructure works, Parcel A & B, Persiaran Alam Damai, Kuala Lumpur", a:1677345.68},
+    {y:2020, c:"COL Construction", d:"Jalan Bukit Bintang", a:103130.54},
+    {y:2020, c:"Pembinaan Infrastruktur OKH", d:"Sunsuria Selangor", a:146760.42},
+    {y:2020, c:"Tenaga Nasional Berhad", d:"KLB 2478", a:142098.80},
+    {y:2020, c:"Ekovest Construction", d:"Setiawangsa Pantai Expressway", a:869464.66},
+    {y:2021, c:"Ekovest Construction", d:"33kV TARUC ML/P172", a:726900},
+    {y:2021, c:"Erat Utama", d:"Jalan Ipoh ke Bulatan Batu Caves", a:343200},
+    {y:2021, c:"Ekovest Construction", d:"Setiawangsa TNB 11kV", a:887450},
+    {y:2021, c:"Tenaga Nasional Berhad", d:"KLS 5650", a:104723.20},
+    {y:2021, c:"BGN Construction", d:"HDPE work & open cut work at Cyberjaya", a:1875760},
+    {y:2021, c:"Tenaga Nasional Berhad", d:"Service works", a:175021.60},
+    {y:2021, c:"Tenaga Nasional Berhad", d:"Service works", a:787536},
+    {y:2021, c:"Viatech", d:"Restaurant addition & drive-thru, station upgrade, Lebuhraya Lingkaran Tengah 2", a:122000},
+    {y:2021, c:"Tenaga Nasional Berhad", d:"Contract TNB 2105/2021", a:2761850},
+    {y:2021, c:"Ekovest Construction", d:"Mixed commercial development, Bandar Sunsuria — Sunsuria City Sdn Bhd", a:425194},
+    {y:2022, c:"Pembinaan Infrastruktur OKH", d:"Plot 2A infrastructure work", a:144999.42},
+    {y:2022, c:"Viatech", d:"Ampang Hilir, Taman Tasek", a:102200},
+    {y:2022, c:"Pembinaan Infrastruktur OKH", d:"Terrace house infrastructure, Alam Damai", a:208766.43},
+    {y:2022, c:"Unilink", d:"Bandar Baru Selayang", a:253964.40},
+    {y:2022, c:"Wah Loon (M)", d:"TPM Bukit Jalil — first claim", a:340000},
+    {y:2022, c:"Tenaga Nasional Berhad", d:"Service works", a:183353.30},
+    {y:2022, c:"Tenaga Nasional Berhad", d:"KLB 2957", a:433610},
+    {y:2023, c:"Ekovest Construction", d:"Relocation of existing 11kV TNB cable mainline 2 (Pier 28 to Pier 45)", a:410000},
+    {y:2023, c:"LSH Best Builders", d:"TNB external incoming pipes — supply, install, test & commission (HDD)", a:596000},
+    {y:2023, c:"IT Usaha Engineering", d:"33kV TNB power supply infrastructure — Project Kappa Retention", a:3429900},
+    {y:2023, c:"Ekovest Construction", d:"Relocation of 33kV TNB cable works, mainline P49", a:605000},
+    {y:2023, c:"Pending Makmur", d:"Flood remediation, University of Nottingham Malaysia, Semenyih", a:518610},
+    {y:2023, c:"Lotus Global Ventures", d:"Cycling & pedestrian path upgrade, Masjid At-Taqwa, Taman Tun Dr Ismail", a:464120},
+    {y:2023, c:"Ekovest Construction", d:"Electrical services for TNB compact sub-station, Kerinchi to Salak", a:548044},
+    {y:2023, c:"Ekovest Construction", d:"Electrical services for TNB compact sub-station, Ramp 5A & 5G", a:154210},
+    {y:2023, c:"Almaventures Development", d:"Commercial tower & affordable apartments, Jalan Gombak, Setapak", a:425500},
+    {y:2023, c:"IT Usaha Engineering", d:"Office-to-R&D conversion, Changkat Raja Chulan — Aims Data Centre", a:3429900},
+    {y:2023, c:"Southern Score", d:"2-block apartment development (455 units), Jalan Pelangi, Setapak", a:657000},
+    {y:2024, c:"IT Usaha Engineering", d:"UDM + ROW @ 5km", a:190000},
+    {y:2024, c:"Maxvolt", d:"Construction of 54-storey condominium, Park Place, Desa ParkCity", a:770000},
+    {y:2024, c:"Allied Engineering Construction", d:"New 2-storey KTM Komuter station with park & ride, Segambut Dalam", a:670600},
+    {y:2025, c:"Perbadanan Putrajaya", d:"Development works, Pusat Simpanan Haiwan, Presint 20", a:3034134.30},
+  ];
+
+  function fmtRM(n){
+    return n.toLocaleString('en-MY', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+
+  function renderProjects(filter){
+    const body = document.getElementById('projBody');
+    body.innerHTML = '';
+    const rows = filter === 'all' ? projects : projects.filter(p => String(p.y) === filter);
+    rows.sort((a,b)=> b.y - a.y).forEach(p=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td class="yr">${p.y}</td><td class="client">${p.c}</td><td>${p.d}</td><td class="amt">${fmtRM(p.a)}</td>`;
+      body.appendChild(tr);
+    });
+  }
+  renderProjects('all');
+
+  document.getElementById('filterRow').addEventListener('click', e=>{
+    if(e.target.classList.contains('fchip')){
+      document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('active'));
+      e.target.classList.add('active');
+      renderProjects(e.target.dataset.f);
+    }
+  });
+</script>
+
+</body>
+</html>
